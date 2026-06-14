@@ -1,12 +1,14 @@
 const ADMIN_PASSWORD = "pato2026";
 const PRODUCTS_KEY = "cocinaDePato.products";
 const CONFIG_KEY = "cocinaDePato.config";
+const LEGACY_WHATSAPP_NUMBER = "5491112345678";
+const LEGACY_DELIVERY_TEXT = "Retiro y envíos a coordinar";
 
 const DEFAULT_CONFIG = {
-  whatsappNumber: "5491112345678",
+  whatsappNumber: "5491169098905",
   instagramUrl: "https://instagram.com/cocina.de.pato",
   hours: "Pedidos con 48 h de anticipación",
-  delivery: "Retiro y envíos a coordinar",
+  delivery: "Solo envíos",
   payments: "Efectivo y transferencia",
 };
 
@@ -178,7 +180,15 @@ function loadConfig() {
   }
 
   try {
-    return { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
+    const parsedConfig = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
+    if (parsedConfig.whatsappNumber === LEGACY_WHATSAPP_NUMBER) {
+      parsedConfig.whatsappNumber = DEFAULT_CONFIG.whatsappNumber;
+    }
+    if (parsedConfig.delivery === LEGACY_DELIVERY_TEXT) {
+      parsedConfig.delivery = DEFAULT_CONFIG.delivery;
+    }
+    localStorage.setItem(CONFIG_KEY, JSON.stringify(parsedConfig));
+    return parsedConfig;
   } catch {
     return { ...DEFAULT_CONFIG };
   }
@@ -514,6 +524,7 @@ function buildWhatsappText() {
     ...lines,
     "",
     `Total estimado: ${formatMoney(total)}`,
+    "El envío va a cargo del cliente y será calculado una vez enviado el pedido por WhatsApp.",
     "",
     `Nombre: ${details.name}`,
     `Entrega: ${details.deliveryMode}`,
@@ -701,7 +712,7 @@ function activateAdminTab(tabName) {
 }
 
 function updateDeliveryFields() {
-  customerAddressRow.classList.toggle("is-hidden", deliveryModeInput.value !== "Envío");
+  customerAddressRow.classList.remove("is-hidden");
 }
 
 document.querySelectorAll(".category-pill").forEach((button) => {
@@ -749,6 +760,12 @@ document.querySelector("#sendOrder").addEventListener("click", () => {
   if (!orderDetails().name) {
     window.alert("Ingresá tu nombre para enviar el pedido.");
     document.querySelector("#customerName").focus();
+    return;
+  }
+
+  if (!orderDetails().address) {
+    window.alert("Ingresá tu dirección o zona de entrega.");
+    document.querySelector("#customerAddress").focus();
     return;
   }
 

@@ -56,7 +56,7 @@
           </p>
           <div class="hero-actions">
             <a class="primary-button" href="#productos">Ver productos</a>
-            <a class="secondary-button whatsapp-action whatsapp-link" href="https://wa.me/5491112345678" target="_blank" rel="noreferrer">
+            <a class="secondary-button whatsapp-action whatsapp-link" href="https://wa.me/5491169098905" target="_blank" rel="noreferrer">
               Consultar
               <span class="whatsapp-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
@@ -127,7 +127,7 @@
           <p class="eyebrow">Pedidos</p>
           <h2>Consultas y encargos</h2>
         </div>
-        <a class="primary-button whatsapp-action whatsapp-link" href="https://wa.me/5491112345678" target="_blank" rel="noreferrer">
+        <a class="primary-button whatsapp-action whatsapp-link" href="https://wa.me/5491169098905" target="_blank" rel="noreferrer">
           Escribir
           <span class="whatsapp-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
@@ -147,7 +147,7 @@
         <div>
           <h3>Pedidos</h3>
           <p id="footerHours">Pedidos con anticipación</p>
-          <p id="footerDelivery">Retiro y envíos a coordinar</p>
+          <p id="footerDelivery">Solo envíos</p>
         </div>
         <div>
           <h3>Pago</h3>
@@ -183,10 +183,7 @@
           <div class="field-grid">
             <div class="field-row">
               <label for="deliveryMode">Entrega</label>
-              <select id="deliveryMode">
-                <option>Retiro</option>
-                <option>Envío</option>
-              </select>
+              <input id="deliveryMode" type="text" value="Envío" readonly />
             </div>
             <div class="field-row">
               <label for="orderDate">Fecha</label>
@@ -195,7 +192,7 @@
           </div>
           <div class="field-row">
             <label for="customerAddress">Dirección o zona</label>
-            <input id="customerAddress" type="text" placeholder="Solo si necesitás envío" />
+            <input id="customerAddress" type="text" placeholder="Indicanos dirección o zona de entrega" />
           </div>
           <div class="field-row">
             <label for="orderNotes">Comentarios</label>
@@ -216,7 +213,7 @@
             </span>
           </button>
           <p class="order-disclaimer">
-            El pedido será confirmado por WhatsApp, sujeto a disponibilidad y coordinación de envío.
+            El envío va a cargo del cliente y será calculado una vez que envíes el pedido por WhatsApp.
           </p>
         </div>
       </div>
@@ -332,7 +329,7 @@
               <div class="field-grid">
                 <div class="field-row">
                   <label for="whatsappInput">Número de pedidos</label>
-                  <input id="whatsappInput" type="tel" placeholder="5491112345678" />
+                  <input id="whatsappInput" type="tel" placeholder="5491169098905" />
                 </div>
                 <div class="field-row">
                   <label for="instagramInput">Instagram</label>
@@ -346,7 +343,7 @@
                 </div>
                 <div class="field-row">
                   <label for="deliveryInput">Entrega</label>
-                  <input id="deliveryInput" type="text" placeholder="Retiro y envíos a coordinar" />
+                  <input id="deliveryInput" type="text" placeholder="Solo envíos" />
                 </div>
               </div>
               <div class="field-row">

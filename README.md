@@ -34,7 +34,9 @@ Los cambios se guardan en el navegador usando `localStorage`.
 
 ## Pedido
 
-El carrito pide nombre, modalidad de entrega, fecha, dirección/zona y comentarios. Luego arma el mensaje y lo envía al número configurado.
+El carrito pide nombre, fecha, dirección/zona de envío y comentarios. Luego arma el mensaje y lo envía al número configurado por WhatsApp.
+
+La tienda trabaja solo con envío. El costo de envío queda a cargo del cliente y se calcula una vez enviado el pedido por WhatsApp.
 
 ## Publicación
 
