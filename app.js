@@ -2,10 +2,11 @@ const ADMIN_PASSWORD = "pato2026";
 const PRODUCTS_KEY = "cocinaDePato.products";
 const CONFIG_KEY = "cocinaDePato.config";
 const LEGACY_WHATSAPP_NUMBER = "5491112345678";
+const LEGACY_WHATSAPP_NUMBER_WITHOUT_PLUS = "5491169098905";
 const LEGACY_DELIVERY_TEXT = "Retiro y envíos a coordinar";
 
 const DEFAULT_CONFIG = {
-  whatsappNumber: "5491169098905",
+  whatsappNumber: "+5491169098905",
   instagramUrl: "https://instagram.com/cocina.de.pato",
   hours: "Pedidos con 48 h de anticipación",
   delivery: "Solo envíos",
@@ -172,6 +173,10 @@ function createId() {
   return typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
 }
 
+function normalizeWhatsappNumber(number) {
+  return String(number || "").replace(/\D/g, "");
+}
+
 function loadConfig() {
   const savedConfig = localStorage.getItem(CONFIG_KEY);
   if (!savedConfig) {
@@ -181,7 +186,10 @@ function loadConfig() {
 
   try {
     const parsedConfig = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
-    if (parsedConfig.whatsappNumber === LEGACY_WHATSAPP_NUMBER) {
+    if (
+      parsedConfig.whatsappNumber === LEGACY_WHATSAPP_NUMBER ||
+      parsedConfig.whatsappNumber === LEGACY_WHATSAPP_NUMBER_WITHOUT_PLUS
+    ) {
       parsedConfig.whatsappNumber = DEFAULT_CONFIG.whatsappNumber;
     }
     if (parsedConfig.delivery === LEGACY_DELIVERY_TEXT) {
@@ -692,8 +700,9 @@ function fillSettingsForm() {
 }
 
 function renderConfig() {
+  const whatsappLinkNumber = normalizeWhatsappNumber(config.whatsappNumber);
   document.querySelectorAll(".whatsapp-link").forEach((link) => {
-    link.href = `https://wa.me/${config.whatsappNumber}`;
+    link.href = `https://wa.me/${whatsappLinkNumber}`;
   });
   document.querySelector("#footerHours").textContent = config.hours;
   document.querySelector("#footerDelivery").textContent = config.delivery;
@@ -769,7 +778,7 @@ document.querySelector("#sendOrder").addEventListener("click", () => {
     return;
   }
 
-  window.open(`https://wa.me/${config.whatsappNumber}?text=${buildWhatsappText()}`, "_blank", "noreferrer");
+  window.open(`https://wa.me/${normalizeWhatsappNumber(config.whatsappNumber)}?text=${buildWhatsappText()}`, "_blank", "noreferrer");
 });
 
 loginForm.addEventListener("submit", (event) => {
