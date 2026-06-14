@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Local environment files
+.env
+.env.*
+
+# Dependency and build outputs, in case the static site grows later
+node_modules/
+dist/
+build/
+.vercel/
+.netlify/

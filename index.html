@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La Cocina de Pato | Tienda artesanal</title>
+    <meta
+      name="description"
+      content="Pastelería y panificados artesanales hechos con amor. Pedidos por WhatsApp."
+    />
+    <meta property="og:title" content="La Cocina de Pato | Tienda artesanal" />
+    <meta
+      property="og:description"
+      content="Pequeños placeres, grandes sabores. Pastelería y panificados artesanales hechos con amor."
+    />
+    <meta property="og:image" content="assets/logo.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#c78b2f" />
+    <link rel="icon" href="assets/logo.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img src="assets/logo.jpeg" alt="La Cocina de Pato" />
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-button" id="cartOpen" type="button">
+          Pedido <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/brand-hero.jpeg" alt="" />
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">Pastelería y panificados artesanales</p>
+          <h1>La Cocina de Pato</h1>
+          <p>
+            Pequeños placeres, grandes sabores. Productos caseros, frescos y
+            preparados con dedicación.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#productos">Ver productos</a>
+            <a class="secondary-button whatsapp-action whatsapp-link" href="https://wa.me/5491112345678" target="_blank" rel="noreferrer">
+              Consultar
+              <span class="whatsapp-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L3 21l4.4-1.1A9.2 9.2 0 1 0 12 2.8Zm5.4 13.1c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .2-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.2.5-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.1.1-.3.3-.4.4-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 .9.8 1.7 1 2 .1.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="category-strip" aria-label="Categorías">
+        <button class="category-pill active" data-category="Todos" type="button">
+          Todos
+        </button>
+        <button class="category-pill" data-category="Pastelería" type="button">
+          Pastelería
+        </button>
+        <button class="category-pill" data-category="Panificados" type="button">
+          Panificados
+        </button>
+        <button class="category-pill" data-category="Salado" type="button">
+          Salado
+        </button>
+        <button class="category-pill" data-category="Combos" type="button">
+          Combos
+        </button>
+      </section>
+
+      <section class="featured-section" id="destacado">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Recomendado</p>
+            <h2>De la semana</h2>
+          </div>
+        </div>
+        <div class="featured-product" id="featuredProduct"></div>
+      </section>
+
+      <section class="section-shell" id="productos">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h2>Productos destacados</h2>
+          </div>
+          <div class="search-wrap">
+            <label for="searchInput">Buscar</label>
+            <input id="searchInput" type="search" placeholder="Budín, torta, pan..." />
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="about-band" id="nosotros">
+        <div>
+          <p class="eyebrow">Hecho con amor</p>
+          <h2>Una cocina familiar, simple y cercana</h2>
+        </div>
+        <p>
+          La idea de esta tienda es que cada cliente pueda ver que hay
+          disponible, elegir sus favoritos y enviar el pedido directamente. El
+          catálogo se actualiza desde un panel privado, sin tocar código.
+        </p>
+      </section>
+
+      <section class="contact-band" id="contacto">
+        <div>
+          <p class="eyebrow">Pedidos</p>
+          <h2>Consultas y encargos</h2>
+        </div>
+        <a class="primary-button whatsapp-action whatsapp-link" href="https://wa.me/5491112345678" target="_blank" rel="noreferrer">
+          Escribir
+          <span class="whatsapp-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L3 21l4.4-1.1A9.2 9.2 0 1 0 12 2.8Zm5.4 13.1c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .2-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.2.5-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.1.1-.3.3-.4.4-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 .9.8 1.7 1 2 .1.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" />
+            </svg>
+          </span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="assets/logo.jpeg" alt="La Cocina de Pato" />
+          <p>Pastelería y panificados artesanales, hechos con amor.</p>
+        </div>
+        <div>
+          <h3>Pedidos</h3>
+          <p id="footerHours">Pedidos con anticipación</p>
+          <p id="footerDelivery">Retiro y envíos a coordinar</p>
+        </div>
+        <div>
+          <h3>Pago</h3>
+          <p id="footerPayments">Efectivo y transferencia</p>
+          <a id="instagramLink" href="https://instagram.com/cocina.de.pato" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>La Cocina de Pato</span>
+        <button class="admin-footer-button" id="adminOpen" type="button" aria-label="Administrar tienda">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19.4 13.5c.1-.5.1-1 .1-1.5s0-1-.1-1.5l2-1.5-2-3.5-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.5 2 1.5A8.7 8.7 0 0 0 4.5 12c0 .5 0 1 .1 1.5l-2 1.5 2 3.5 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5ZM12 15.4A3.4 3.4 0 1 1 12 8.6a3.4 3.4 0 0 1 0 6.8Z" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <aside class="drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Tu pedido</p>
+            <h2>Carrito</h2>
+          </div>
+          <button class="icon-button" id="cartClose" type="button" aria-label="Cerrar">x</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <form class="order-form" id="orderForm">
+          <div class="field-row">
+            <label for="customerName">Nombre</label>
+            <input id="customerName" type="text" placeholder="Tu nombre" />
+          </div>
+          <div class="field-grid">
+            <div class="field-row">
+              <label for="deliveryMode">Entrega</label>
+              <select id="deliveryMode">
+                <option>Retiro</option>
+                <option>Envío</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="orderDate">Fecha</label>
+              <input id="orderDate" type="date" />
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="customerAddress">Dirección o zona</label>
+            <input id="customerAddress" type="text" placeholder="Solo si necesitás envío" />
+          </div>
+          <div class="field-row">
+            <label for="orderNotes">Comentarios</label>
+            <textarea id="orderNotes" rows="3" placeholder="Ej: sin nueces, para retirar por la tarde"></textarea>
+          </div>
+        </form>
+        <div class="cart-footer">
+          <div class="total-row">
+            <span>Total estimado</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <button class="primary-button full whatsapp-action" id="sendOrder" type="button">
+            Enviar pedido
+            <span class="whatsapp-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L3 21l4.4-1.1A9.2 9.2 0 1 0 12 2.8Zm5.4 13.1c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .2-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.2.5-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.1.1-.3.3-.4.4-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 .9.8 1.7 1 2 .1.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z" />
+              </svg>
+            </span>
+          </button>
+          <p class="order-disclaimer">
+            El pedido será confirmado por WhatsApp, sujeto a disponibilidad y coordinación de envío.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="drawer" id="adminDrawer" aria-hidden="true">
+      <div class="drawer-panel admin-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Panel privado</p>
+            <h2>Administrar tienda</h2>
+          </div>
+          <button class="icon-button" id="adminClose" type="button" aria-label="Cerrar">x</button>
+        </div>
+
+        <form class="login-card" id="loginForm">
+          <label for="passwordInput">Clave</label>
+          <div class="login-row">
+            <input id="passwordInput" type="password" placeholder="Ingresar clave" autocomplete="current-password" />
+            <button class="primary-button" type="submit">Entrar</button>
+          </div>
+        </form>
+
+        <div class="admin-workspace" id="adminWorkspace" hidden>
+          <div class="admin-tabs" role="tablist" aria-label="Panel privado">
+            <button class="admin-tab active" data-admin-tab="products" type="button">Productos</button>
+            <button class="admin-tab" data-admin-tab="settings" type="button">Datos</button>
+            <button class="admin-tab" data-admin-tab="preview" type="button">Vista previa</button>
+          </div>
+
+          <div class="admin-tab-panel active" data-admin-panel="products">
+            <form class="product-form" id="productForm">
+              <div class="admin-section-title">
+                <h3>Producto</h3>
+                <span id="productStatus" aria-live="polite"></span>
+              </div>
+              <input id="productId" type="hidden" />
+              <div class="field-row">
+                <label for="titleInput">Título</label>
+                <input id="titleInput" required type="text" placeholder="Ej: Budín de limón" />
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label for="priceInput">Precio</label>
+                  <input id="priceInput" required min="0" step="100" type="number" placeholder="4500" />
+                </div>
+                <div class="field-row">
+                  <label for="categoryInput">Categoría</label>
+                  <select id="categoryInput">
+                    <option>Pastelería</option>
+                    <option>Panificados</option>
+                    <option>Salado</option>
+                    <option>Combos</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label for="availabilityInput">Disponibilidad</label>
+                  <select id="availabilityInput">
+                    <option value="available">Disponible</option>
+                    <option value="preorder">A pedido</option>
+                    <option value="unavailable">Sin stock</option>
+                  </select>
+                </div>
+                <div class="field-row">
+                  <label for="orderInput">Orden</label>
+                  <input id="orderInput" min="1" step="1" type="number" placeholder="1" />
+                </div>
+              </div>
+              <div class="field-row">
+                <label for="descriptionInput">Descripción</label>
+                <textarea id="descriptionInput" rows="3" placeholder="Breve detalle del producto"></textarea>
+              </div>
+              <div class="field-row">
+                <label for="imageInput">Foto</label>
+                <input id="imageInput" accept="image/*" type="file" />
+              </div>
+              <div class="field-grid">
+                <label class="check-row" for="logoInput">
+                  <input id="logoInput" type="checkbox" checked />
+                  Mostrar logo en la foto
+                </label>
+                <label class="check-row" for="frameInput">
+                  <input id="frameInput" type="checkbox" checked />
+                  Usar marco dorado
+                </label>
+              </div>
+              <div class="field-grid">
+                <label class="check-row" for="publishedInput">
+                  <input id="publishedInput" type="checkbox" checked />
+                  Publicado
+                </label>
+                <label class="check-row" for="featuredInput">
+                  <input id="featuredInput" type="checkbox" />
+                  Destacado
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="primary-button" type="submit">Guardar producto</button>
+                <button class="ghost-button" id="resetForm" type="button">Limpiar</button>
+              </div>
+            </form>
+            <div class="admin-list" id="adminList"></div>
+          </div>
+
+          <div class="admin-tab-panel" data-admin-panel="settings">
+            <form class="settings-form" id="settingsForm">
+              <div class="admin-section-title">
+                <h3>Datos del negocio</h3>
+                <span id="settingsStatus" aria-live="polite"></span>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label for="whatsappInput">Número de pedidos</label>
+                  <input id="whatsappInput" type="tel" placeholder="5491112345678" />
+                </div>
+                <div class="field-row">
+                  <label for="instagramInput">Instagram</label>
+                  <input id="instagramInput" type="url" placeholder="https://instagram.com/cocina.de.pato" />
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-row">
+                  <label for="hoursInput">Horarios</label>
+                  <input id="hoursInput" type="text" placeholder="Pedidos con 48 h de anticipación" />
+                </div>
+                <div class="field-row">
+                  <label for="deliveryInput">Entrega</label>
+                  <input id="deliveryInput" type="text" placeholder="Retiro y envíos a coordinar" />
+                </div>
+              </div>
+              <div class="field-row">
+                <label for="paymentsInput">Métodos de pago</label>
+                <input id="paymentsInput" type="text" placeholder="Efectivo y transferencia" />
+              </div>
+              <button class="secondary-button" type="submit">Guardar datos</button>
+            </form>
+          </div>
+
+          <div class="admin-tab-panel" data-admin-panel="preview">
+            <div class="admin-preview" id="adminPreview"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <template id="productTemplate">
+      <article class="product-card">
+        <div class="product-photo">
+          <img class="product-image" alt="" />
+          <img class="product-logo-mark" src="assets/logo.jpeg" alt="" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="category-tag"></span>
+            <strong class="price"></strong>
+          </div>
+          <h3></h3>
+          <p></p>
+          <button class="secondary-button add-button" type="button">Agregar</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
