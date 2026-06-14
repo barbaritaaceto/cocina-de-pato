@@ -853,7 +853,7 @@ select:focus {
 }
 
 .admin-panel {
-  width: min(75vw, 1120px);
+  width: min(88vw, 1280px);
 }
 
 .drawer-header {
@@ -1011,12 +1011,23 @@ select:focus {
   font-size: 1.1rem;
 }
 
+.product-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: start;
+  gap: 14px;
+}
+
 .login-card,
 .product-form,
 .settings-form {
   display: grid;
   gap: 12px;
   margin-bottom: 14px;
+}
+
+.product-editor .product-form {
+  margin-bottom: 0;
 }
 
 .settings-form {
@@ -1084,6 +1095,8 @@ select:focus {
   border-radius: var(--radius);
   padding: 12px;
   background: rgba(255, 248, 237, 0.5);
+  position: sticky;
+  top: 12px;
 }
 
 .admin-preview .product-card {
@@ -1485,6 +1498,14 @@ h1 {
 
   .admin-tabs {
     overflow-x: auto;
+  }
+
+  .product-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-preview {
+    position: static;
   }
 }
 

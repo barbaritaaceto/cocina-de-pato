@@ -241,82 +241,84 @@
           <div class="admin-tabs" role="tablist" aria-label="Panel privado">
             <button class="admin-tab active" data-admin-tab="products" type="button">Productos</button>
             <button class="admin-tab" data-admin-tab="settings" type="button">Datos</button>
-            <button class="admin-tab" data-admin-tab="preview" type="button">Vista previa</button>
           </div>
 
           <div class="admin-tab-panel active" data-admin-panel="products">
-            <form class="product-form" id="productForm">
-              <div class="admin-section-title">
-                <h3>Producto</h3>
-                <span id="productStatus" aria-live="polite"></span>
-              </div>
-              <input id="productId" type="hidden" />
-              <div class="field-row">
-                <label for="titleInput">Título</label>
-                <input id="titleInput" required type="text" placeholder="Ej: Budín de limón" />
-              </div>
-              <div class="field-grid">
+            <div class="product-editor">
+              <form class="product-form" id="productForm">
+                <div class="admin-section-title">
+                  <h3>Producto</h3>
+                  <span id="productStatus" aria-live="polite"></span>
+                </div>
+                <input id="productId" type="hidden" />
                 <div class="field-row">
-                  <label for="priceInput">Precio</label>
-                  <input id="priceInput" required min="0" step="100" type="number" placeholder="4500" />
+                  <label for="titleInput">Título</label>
+                  <input id="titleInput" required type="text" placeholder="Ej: Budín de limón" />
+                </div>
+                <div class="field-grid">
+                  <div class="field-row">
+                    <label for="priceInput">Precio</label>
+                    <input id="priceInput" required min="0" step="100" type="number" placeholder="4500" />
+                  </div>
+                  <div class="field-row">
+                    <label for="categoryInput">Categoría</label>
+                    <select id="categoryInput">
+                      <option>Pastelería</option>
+                      <option>Panificados</option>
+                      <option>Salado</option>
+                      <option>Combos</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-grid">
+                  <div class="field-row">
+                    <label for="availabilityInput">Disponibilidad</label>
+                    <select id="availabilityInput">
+                      <option value="available">Disponible</option>
+                      <option value="preorder">A pedido</option>
+                      <option value="unavailable">Sin stock</option>
+                    </select>
+                  </div>
+                  <div class="field-row">
+                    <label for="orderInput">Orden</label>
+                    <input id="orderInput" min="1" step="1" type="number" placeholder="1" />
+                  </div>
                 </div>
                 <div class="field-row">
-                  <label for="categoryInput">Categoría</label>
-                  <select id="categoryInput">
-                    <option>Pastelería</option>
-                    <option>Panificados</option>
-                    <option>Salado</option>
-                    <option>Combos</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field-grid">
-                <div class="field-row">
-                  <label for="availabilityInput">Disponibilidad</label>
-                  <select id="availabilityInput">
-                    <option value="available">Disponible</option>
-                    <option value="preorder">A pedido</option>
-                    <option value="unavailable">Sin stock</option>
-                  </select>
+                  <label for="descriptionInput">Descripción</label>
+                  <textarea id="descriptionInput" rows="3" placeholder="Breve detalle del producto"></textarea>
                 </div>
                 <div class="field-row">
-                  <label for="orderInput">Orden</label>
-                  <input id="orderInput" min="1" step="1" type="number" placeholder="1" />
+                  <label for="imageInput">Foto</label>
+                  <input id="imageInput" accept="image/*" type="file" />
                 </div>
-              </div>
-              <div class="field-row">
-                <label for="descriptionInput">Descripción</label>
-                <textarea id="descriptionInput" rows="3" placeholder="Breve detalle del producto"></textarea>
-              </div>
-              <div class="field-row">
-                <label for="imageInput">Foto</label>
-                <input id="imageInput" accept="image/*" type="file" />
-              </div>
-              <div class="field-grid">
-                <label class="check-row" for="logoInput">
-                  <input id="logoInput" type="checkbox" checked />
-                  Mostrar logo en la foto
-                </label>
-                <label class="check-row" for="frameInput">
-                  <input id="frameInput" type="checkbox" checked />
-                  Usar marco dorado
-                </label>
-              </div>
-              <div class="field-grid">
-                <label class="check-row" for="publishedInput">
-                  <input id="publishedInput" type="checkbox" checked />
-                  Publicado
-                </label>
-                <label class="check-row" for="featuredInput">
-                  <input id="featuredInput" type="checkbox" />
-                  Destacado
-                </label>
-              </div>
-              <div class="form-actions">
-                <button class="primary-button" type="submit">Guardar producto</button>
-                <button class="ghost-button" id="resetForm" type="button">Limpiar</button>
-              </div>
-            </form>
+                <div class="field-grid">
+                  <label class="check-row" for="logoInput">
+                    <input id="logoInput" type="checkbox" checked />
+                    Mostrar logo en la foto
+                  </label>
+                  <label class="check-row" for="frameInput">
+                    <input id="frameInput" type="checkbox" checked />
+                    Usar marco dorado
+                  </label>
+                </div>
+                <div class="field-grid">
+                  <label class="check-row" for="publishedInput">
+                    <input id="publishedInput" type="checkbox" checked />
+                    Publicado
+                  </label>
+                  <label class="check-row" for="featuredInput">
+                    <input id="featuredInput" type="checkbox" />
+                    Destacado
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button class="primary-button" type="submit">Guardar producto</button>
+                  <button class="ghost-button" id="resetForm" type="button">Limpiar</button>
+                </div>
+              </form>
+              <div class="admin-preview" id="adminPreview"></div>
+            </div>
             <div class="admin-list" id="adminList"></div>
           </div>
 
@@ -354,9 +356,6 @@
             </form>
           </div>
 
-          <div class="admin-tab-panel" data-admin-panel="preview">
-            <div class="admin-preview" id="adminPreview"></div>
-          </div>
         </div>
       </div>
     </aside>
