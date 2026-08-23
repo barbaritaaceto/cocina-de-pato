@@ -1,5 +1,6 @@
 const ADMIN_PASSWORD = "pato2026";
 const PRODUCTS_KEY = "cocinaDePato.products";
+const PRODUCTS_TERMS_MIGRATION_KEY = "cocinaDePato.products.pricePreorderMigration.v1";
 const CONFIG_KEY = "cocinaDePato.config";
 const LEGACY_WHATSAPP_NUMBER = "5491112345678";
 const LEGACY_WHATSAPP_NUMBER_WITHOUT_PLUS = "5491169098905";
@@ -25,7 +26,7 @@ const IMAGE_UPGRADES = {
 };
 
 const STATUS_LABELS = {
-  available: "Disponible",
+  available: "A pedido",
   preorder: "A pedido",
   unavailable: "Sin stock",
 };
@@ -34,11 +35,11 @@ const starterProducts = [
   {
     id: createId(),
     title: "Pan de molde artesanal",
-    price: 4200,
+    price: 0,
     category: "Panificados",
     description: "Pan casero dorado, esponjoso y con semillas.",
     image: "assets/store-pan-molde.jpeg",
-    availability: "available",
+    availability: "preorder",
     published: true,
     featured: false,
     sortOrder: 1,
@@ -48,11 +49,11 @@ const starterProducts = [
   {
     id: createId(),
     title: "Budín marmolado",
-    price: 5500,
+    price: 0,
     category: "Pastelería",
     description: "Budín de vainilla y chocolate, ideal para la merienda.",
     image: "assets/store-budin-marmolado.jpeg",
-    availability: "available",
+    availability: "preorder",
     published: true,
     featured: false,
     sortOrder: 2,
@@ -62,7 +63,7 @@ const starterProducts = [
   {
     id: createId(),
     title: "Alfajorcitos de chocolate",
-    price: 6200,
+    price: 0,
     category: "Pastelería",
     description: "Bocados bañados en chocolate, rellenos y bien caseros.",
     image: "assets/store-alfajores.jpeg",
@@ -76,11 +77,11 @@ const starterProducts = [
   {
     id: createId(),
     title: "Budines surtidos",
-    price: 4800,
+    price: 0,
     category: "Pastelería",
     description: "Variedades dulces para compartir o regalar.",
     image: "assets/store-budines.jpeg",
-    availability: "available",
+    availability: "preorder",
     published: true,
     featured: false,
     sortOrder: 4,
@@ -90,11 +91,11 @@ const starterProducts = [
   {
     id: createId(),
     title: "Budines glaseados",
-    price: 3900,
+    price: 0,
     category: "Pastelería",
     description: "Budines caseros con glaseado y sabores surtidos.",
     image: "assets/store-chipacitos.jpeg",
-    availability: "available",
+    availability: "preorder",
     published: true,
     featured: false,
     sortOrder: 5,
@@ -104,11 +105,11 @@ const starterProducts = [
   {
     id: createId(),
     title: "Chipacitos",
-    price: 9800,
+    price: 0,
     category: "Panificados",
     description: "Pequeños, tiernos y con mucho sabor a queso.",
     image: "assets/store-combo.jpeg",
-    availability: "available",
+    availability: "preorder",
     published: true,
     featured: false,
     sortOrder: 6,
@@ -118,11 +119,11 @@ const starterProducts = [
   {
     id: createId(),
     title: "Pan de leche",
-    price: 5100,
+    price: 0,
     category: "Panificados",
     description: "Pancitos suaves y dorados, ideales para compartir.",
     image: "assets/store-palmeritas.jpeg",
-    availability: "available",
+    availability: "preorder",
     published: true,
     featured: false,
     sortOrder: 7,
@@ -132,7 +133,7 @@ const starterProducts = [
   {
     id: createId(),
     title: "Lemon pie",
-    price: 12000,
+    price: 0,
     category: "Pastelería",
     description: "Tarta de limón con merengue tostado.",
     image: "assets/store-lemon-pie.jpeg",
@@ -210,11 +211,20 @@ function loadProducts() {
   const savedProducts = localStorage.getItem(PRODUCTS_KEY);
   if (!savedProducts) {
     localStorage.setItem(PRODUCTS_KEY, JSON.stringify(starterProducts));
+    localStorage.setItem(PRODUCTS_TERMS_MIGRATION_KEY, "true");
     return starterProducts;
   }
 
   try {
-    const migratedProducts = JSON.parse(savedProducts).map((product, index) => migrateProduct(product, index));
+    let migratedProducts = JSON.parse(savedProducts).map((product, index) => migrateProduct(product, index));
+    if (!localStorage.getItem(PRODUCTS_TERMS_MIGRATION_KEY)) {
+      migratedProducts = migratedProducts.map((product) => ({
+        ...product,
+        price: 0,
+        availability: "preorder",
+      }));
+      localStorage.setItem(PRODUCTS_TERMS_MIGRATION_KEY, "true");
+    }
     localStorage.setItem(PRODUCTS_KEY, JSON.stringify(migratedProducts));
     return migratedProducts;
   } catch {
@@ -231,7 +241,7 @@ function normalizeProduct(product, index = 0) {
     ...product,
     category: product.category === "Pasteleria" ? "Pastelería" : product.category,
     image: IMAGE_UPGRADES[product.image] || product.image || "assets/logo.jpeg",
-    availability: product.availability || "available",
+    availability: product.availability || "preorder",
     published: product.published !== false,
     featured: product.featured === true,
     sortOrder: Number(product.sortOrder || index + 1),
@@ -587,7 +597,8 @@ function resetProductForm() {
   productForm.reset();
   previewImage = "";
   document.querySelector("#productId").value = "";
-  document.querySelector("#availabilityInput").value = "available";
+  document.querySelector("#priceInput").value = 0;
+  document.querySelector("#availabilityInput").value = "preorder";
   document.querySelector("#orderInput").value = maxSortOrder() + 1;
   document.querySelector("#logoInput").checked = true;
   document.querySelector("#frameInput").checked = true;
