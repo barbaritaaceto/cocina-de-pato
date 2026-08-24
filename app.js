@@ -160,7 +160,6 @@ const cartCount = document.querySelector("#cartCount");
 const cartDrawer = document.querySelector("#cartDrawer");
 const adminDrawer = document.querySelector("#adminDrawer");
 const cartItems = document.querySelector("#cartItems");
-const cartTotal = document.querySelector("#cartTotal");
 const adminWorkspace = document.querySelector("#adminWorkspace");
 const adminList = document.querySelector("#adminList");
 const loginForm = document.querySelector("#loginForm");
@@ -299,14 +298,6 @@ function visibleProducts() {
   });
 }
 
-function formatMoney(value) {
-  return new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  }).format(value || 0);
-}
-
 function statusLabel(product) {
   return STATUS_LABELS[normalizeProduct(product).availability] || STATUS_LABELS.available;
 }
@@ -351,7 +342,6 @@ function renderProductCard(product, options = {}) {
   image.src = normalizedProduct.image;
   image.alt = normalizedProduct.title;
   card.querySelector(".category-tag").textContent = normalizedProduct.category;
-  card.querySelector(".price").textContent = formatMoney(normalizedProduct.price);
   card.querySelector("h3").textContent = normalizedProduct.title;
   card.querySelector("p").textContent = normalizedProduct.description || "Producto artesanal hecho a pedido.";
 
@@ -453,15 +443,12 @@ function renderCart() {
 
   if (cart.length === 0) {
     cartItems.innerHTML = '<div class="empty-state">Todavía no agregaste productos.</div>';
-    cartTotal.textContent = formatMoney(0);
     return;
   }
 
-  let total = 0;
   cart.forEach((entry) => {
     const product = products.map(normalizeProduct).find((item) => item.id === entry.id);
     if (!product) return;
-    total += product.price * entry.quantity;
 
     const item = document.createElement("article");
     item.className = "cart-item";
@@ -475,10 +462,7 @@ function renderCart() {
     const title = document.createElement("h3");
     title.textContent = product.title;
     const details = document.createElement("p");
-    details.textContent = `${formatMoney(product.price)} c/u`;
-    const subtotal = document.createElement("strong");
-    subtotal.className = "cart-subtotal";
-    subtotal.textContent = formatMoney(product.price * entry.quantity);
+    details.textContent = `${entry.quantity} unidad${entry.quantity === 1 ? "" : "es"}`;
     copy.append(title, details);
 
     const controls = document.createElement("div");
@@ -508,12 +492,9 @@ function renderCart() {
     quantityRow.append(minus, quantity, plus);
     controls.append(quantityRow, remove);
 
-    copy.append(subtotal);
     item.append(image, copy, controls);
     cartItems.append(item);
   });
-
-  cartTotal.textContent = formatMoney(total);
 }
 
 function orderDetails() {
@@ -530,18 +511,13 @@ function buildWhatsappText() {
   const details = orderDetails();
   const lines = cart.map((entry) => {
     const product = products.map(normalizeProduct).find((item) => item.id === entry.id);
-    return `- ${entry.quantity} x ${product.title} (${formatMoney(product.price)})`;
+    return `- ${entry.quantity} x ${product.title}`;
   });
-  const total = cart.reduce((sum, entry) => {
-    const product = products.map(normalizeProduct).find((item) => item.id === entry.id);
-    return sum + product.price * entry.quantity;
-  }, 0);
 
   const message = [
     "Hola, quiero hacer un pedido:",
     ...lines,
     "",
-    `Total estimado: ${formatMoney(total)}`,
     "El envío va a cargo del cliente y será calculado una vez enviado el pedido por WhatsApp.",
     "",
     `Nombre: ${details.name}`,
@@ -597,7 +573,6 @@ function resetProductForm() {
   productForm.reset();
   previewImage = "";
   document.querySelector("#productId").value = "";
-  document.querySelector("#priceInput").value = 0;
   document.querySelector("#availabilityInput").value = "preorder";
   document.querySelector("#orderInput").value = maxSortOrder() + 1;
   document.querySelector("#logoInput").checked = true;
@@ -613,7 +588,7 @@ function currentFormProduct() {
   return normalizeProduct({
     id: document.querySelector("#productId").value || "preview",
     title: document.querySelector("#titleInput").value.trim() || "Nuevo producto",
-    price: Number(document.querySelector("#priceInput").value) || 0,
+    price: 0,
     category: document.querySelector("#categoryInput").value,
     description: document.querySelector("#descriptionInput").value.trim() || "Descripción del producto.",
     image: previewImage || existing?.image || "assets/logo.jpeg",
@@ -648,7 +623,7 @@ function renderAdminList() {
     const details = document.createElement("p");
     const visibility = product.published ? "Publicado" : "Oculto";
     const featured = product.featured ? " · Destacado" : "";
-    details.textContent = `${product.category} · ${formatMoney(product.price)} · ${statusLabel(product)} · ${visibility}${featured}`;
+    details.textContent = `${product.category} · ${statusLabel(product)} · ${visibility}${featured}`;
     copy.append(title, details);
 
     const actions = document.createElement("div");
@@ -677,7 +652,6 @@ function fillProductForm(productId) {
   previewImage = "";
   document.querySelector("#productId").value = product.id;
   document.querySelector("#titleInput").value = product.title;
-  document.querySelector("#priceInput").value = product.price;
   document.querySelector("#categoryInput").value = product.category;
   document.querySelector("#descriptionInput").value = product.description;
   document.querySelector("#availabilityInput").value = product.availability;

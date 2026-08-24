@@ -780,11 +780,6 @@ select:focus {
   font-weight: 900;
 }
 
-.price {
-  color: var(--coffee);
-  white-space: nowrap;
-}
-
 .product-card h3 {
   margin: 0 0 8px;
   font-size: 1.15rem;
@@ -929,13 +924,6 @@ select:focus {
   min-width: 0;
 }
 
-.cart-subtotal {
-  display: block;
-  margin-top: 5px;
-  color: var(--chocolate);
-  font-size: 1rem;
-}
-
 .cart-controls {
   display: grid;
   justify-items: end;
@@ -1003,12 +991,6 @@ select:focus {
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-}
-
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 1.1rem;
 }
 
 .product-editor {
@@ -1329,12 +1311,6 @@ h1 {
   font-size: 0.72rem;
 }
 
-.price {
-  color: var(--chocolate);
-  font-size: 1.12rem;
-  font-weight: 900;
-}
-
 .status-tag {
   min-height: 22px;
   margin-bottom: 8px;
@@ -1406,12 +1382,6 @@ h1 {
 
 .cart-item h3 {
   font-size: 0.92rem;
-}
-
-.total-row {
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  background: rgba(255, 253, 248, 0.82);
 }
 
 .field-row.is-hidden {

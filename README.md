@@ -23,7 +23,7 @@ pato2026
 Antes de ingresar la clave solo se ve el campo `Clave`. Después se muestra el panel para:
 
 - Cargar y editar productos.
-- Cambiar foto, título, precio, categoría y descripción.
+- Cambiar foto, título, categoría y descripción.
 - Marcar disponibilidad: disponible, a pedido o sin stock.
 - Publicar u ocultar productos.
 - Elegir el producto destacado.
